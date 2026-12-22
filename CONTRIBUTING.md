@@ -45,14 +45,10 @@ Para instalar os hooks automáticos do Git no seu ambiente de desenvolvimento:
 python scripts/install_hooks.py
 ```
 
-### 1.4. Regra de Atualização do `STATUS.md`
-**Obrigatório:** Qualquer alteração no código (nova feature, refatoração ou correção de bug) **deve** ser refletida no ficheiro [`STATUS.md`](STATUS.md). Pull Requests que alterem o comportamento do sistema sem atualizar o status não serão aceites.
-
-### 1.5. Boas Práticas e Conformidade ACID
+### 1.4. Boas Práticas e Conformidade ACID
 Consulte sempre os seguintes documentos antes de submeter código:
 - [`ARCHITECTURE.md`](ARCHITECTURE.md): Arquitetura limpa, modelo de concorrência e diagrama de entidades.
 - [`STANDARDS.md`](STANDARDS.md): Padrões de código para juniores e seniores, ACID e eliminação de números mágicos.
-- [`CODE_REVIEW.md`](CODE_REVIEW.md): Histórico de auditoria técnica e dívidas conhecidas.
 
 ---
 
@@ -79,6 +75,3 @@ python scripts/bump_version.py minor
 python scripts/bump_version.py major
 python scripts/bump_version.py --auto
 ```
-
-### 2.4. Mandatory `STATUS.md` Update
-Any pull request that introduces functional changes, resolves bugs, or refactors system components must update [`STATUS.md`](STATUS.md) accordingly.

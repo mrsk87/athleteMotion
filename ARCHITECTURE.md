@@ -50,10 +50,10 @@ A arquitetura adota a **Clean Architecture** (Arquitetura Limpa), dividida em 4 
 ### 2.1. Camada de Domínio (`src/domain/`)
 - **Independência Estrita:** Zero importações de frameworks (sem FastAPI, sem SQLAlchemy, sem Vue).
 - **Submódulos:**
-  - [`calculator.py`](file:///d:/Projects/athleteMotion/src/domain/calculator.py):
+  - [`calculator.py`](src/domain/calculator.py):
     - `calculate_safe_angle(a, b, c)`: Cálculo de ângulo no vértice B usando produto escalar e magnitudes, com clamping estrito do cosseno entre $[-1.0, 1.0]$ para impedir `NaN` por imprecisão de ponto flutuante e retorno seguro de `0.0` para vetores coincidentes.
     - `calculate_inclination_angle(bottom, top)`: Inclinação angular face à horizontal.
-  - Pacote Modular [`src/domain/biomechanics/`](file:///d:/Projects/athleteMotion/src/domain/biomechanics/):
+  - Pacote Modular [`src/domain/biomechanics/`](src/domain/biomechanics/):
     - Submódulos desacoplados de alta legibilidade (< 150 linhas cada):
       - `thresholds.py`: Enums (`RidingStyle`, `FlexibilityLevel`) e matriz ergonómica `BIOMECHANIC_THRESHOLDS`.
       - `fitting.py`: Fórmulas canónicas de ajuste (LeMond $Cavalo \times 0.883$, Hamley 109%, tamanho de quadro, crenques, guiador).
@@ -68,7 +68,7 @@ A arquitetura adota a **Clean Architecture** (Arquitetura Limpa), dividida em 4 
   - Configurado com **Write-Ahead Logging (WAL)**: permite leituras simultâneas sem bloqueio de escritores.
   - `PRAGMA foreign_keys = ON;`: Integridade referencial obrigatória entre ciclistas, bicicletas, sessões e snapshots.
   - `PRAGMA synchronous = NORMAL;`: Durabilidade comprovada em disco.
-- **Padrão Unit of Work ([`uow.py`](file:///d:/Projects/athleteMotion/src/infrastructure/uow.py)):**
+- **Padrão Unit of Work ([`uow.py`](src/infrastructure/uow.py)):**
   - Todas as mutações de dados residem no gerenciador de contexto `with unit_of_work() as session:`.
   - Garante **Atomicidade**: se ocorrer qualquer exceção no cálculo de médias ou gravação de snapshots, a transação reverte (`rollback`) integralmente.
 
@@ -139,9 +139,9 @@ erDiagram
 
 ### 2.4. Frontend SPA Responsivo Multi-Dispositivo (`frontend/mediapipe/`)
 - Fluxo de trabalho linear em 3 etapas modulares:
-  1. [`AthleteOnboarding.vue`](file:///d:/Projects/athleteMotion/frontend/mediapipe/src/components/AthleteOnboarding.vue): Recolha primária de dados corporais e mecânicos com estimativa teórica em tempo real.
-  2. [`LiveCameraCapture.vue`](file:///d:/Projects/athleteMotion/frontend/mediapipe/src/components/LiveCameraCapture.vue): Captura por câmara (PC webcam ou câmara traseira de smartphone via `MediaDevices`), MediaPipe Pose em tempo real, visualização em Canvas HTML5, HUD de ângulos, alertas sonoros e paragem limpa de hardware em `beforeUnmount()`.
-  3. [`FitReportView.vue`](file:///d:/Projects/athleteMotion/frontend/mediapipe/src/components/FitReportView.vue): Relatório final consolidado, checklist de intervenções físicas na bicicleta e suporte a impressão/PDF.
+  1. [`AthleteOnboarding.vue`](frontend/mediapipe/src/components/AthleteOnboarding/AthleteOnboarding.vue): Recolha primária de dados corporais e mecânicos com estimativa teórica em tempo real.
+  2. [`LiveCameraCapture.vue`](frontend/mediapipe/src/components/LiveCameraCapture/LiveCameraCapture.vue): Captura por câmara (PC webcam ou câmara traseira de smartphone via `MediaDevices`), MediaPipe Pose em tempo real, visualização em Canvas HTML5, HUD de ângulos, alertas sonoros e paragem limpa de hardware em `beforeUnmount()`.
+  3. [`FitReportView.vue`](frontend/mediapipe/src/components/FitReportView/FitReportView.vue): Relatório final consolidado, checklist de intervenções físicas na bicicleta e suporte a impressão/PDF.
 
 ---
 
@@ -155,10 +155,10 @@ Para obter a melhor performance em telemóveis e computadores:
 
 ## 4. Gestão de Versão e CI/CD
 
-- **SSOT:** Ficheiro [`VERSION`](file:///d:/Projects/athleteMotion/VERSION).
+- **SSOT:** Ficheiro [`VERSION`](VERSION).
 - **SemVer 2.0.0:** Incrementos automáticos baseados em Conventional Commits:
   - `#major` ou `BREAKING CHANGE:` $\rightarrow$ **Major** (`x.0.0`)
   - `#minor` ou `feat:` $\rightarrow$ **Minor** (`0.x.0`)
   - `fix:`, `refactor:`, `perf:` $\rightarrow$ **Patch** (`0.0.x`)
-- **Git Hooks:** [`scripts/install_hooks.py`](file:///d:/Projects/athleteMotion/scripts/install_hooks.py) configura o hook `pre-push` localmente.
-- **GitHub Actions:** Workflow [`.github/workflows/release.yml`](file:///d:/Projects/athleteMotion/.github/workflows/release.yml) gera tags automáticas e releases.
+- **Git Hooks:** [`scripts/install_hooks.py`](scripts/install_hooks.py) configura o hook `pre-push` localmente.
+- **GitHub Actions:** Workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) gera tags automáticas e releases.

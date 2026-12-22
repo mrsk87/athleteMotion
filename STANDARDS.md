@@ -113,7 +113,7 @@ O repositório utiliza o sistema de incremento automático SemVer (`x.y.z`):
 | :--- | :---: | :--- |
 | `feat:` ou `#minor` | **MINOR** (`0.x.0`) | `feat: adicionar deteção automática de cadência #minor` |
 | `fix:`, `refactor:`, `perf:` | **PATCH** (`0.0.x`) | `fix: corrigir drift de ponto flutuante no joelho` |
-| `docs:`, `chore:` | **PATCH** (`0.0.x`) | `docs: atualizar STATUS.md para nova versão` |
+| `docs:`, `chore:` | **PATCH** (`0.0.x`) | `docs: atualizar instruções de instalação` |
 | `BREAKING CHANGE:`, `feat!:` ou `#major` | **MAJOR** (`x.0.0`) | `feat!: reestruturação dos schemas da API v2 #major` |
 
 Para validar a integridade antes do envio remoto:
@@ -124,8 +124,6 @@ python scripts/install_hooks.py
 
 ---
 
-## 6. A Regra de Ouro do Repositório
+## 6. Testes
 
-> [!IMPORTANT]
-> **Qualquer alteração funcional, correção de bug ou refatoração DEVE atualizar o ficheiro [`STATUS.md`](file:///d:/Projects/athleteMotion/STATUS.md).**
-> Pull requests sem atualização do status ou com quebra nos testes automatizados (`pytest tests/`) serão sumariamente rejeitados.
+Todas as alterações devem manter os testes automatizados a passar (`pytest tests/`).

@@ -17,7 +17,8 @@ scipy>=1.12.0
 # pacote `onnxruntime-directml`). Nunca instalar `onnxruntime` diretamente neste
 # ambiente; se algum script o tentar (ex.: exportação do Ultralytics), desligar a
 # auto-instalação. Ver models/README.md.
-onnxruntime-directml>=1.17.0
+onnxruntime-directml>=1.17.0; sys_platform == "win32"
+onnxruntime>=1.17.0; sys_platform != "win32"
 mediapipe>=0.10.14
 onnx>=1.16.0
 
