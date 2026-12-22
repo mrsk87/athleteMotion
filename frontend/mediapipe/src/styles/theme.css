@@ -22,7 +22,7 @@
 
 /* =========================================================================
    TEMA ESCURO (`dark`) — o aspeto da aplicação, agora coerente
-   É também o tema de partida: `public/index.html` já traz `data-theme="dark"`,
+   É também o tema de partida: `index.html` já traz `data-theme="dark"`,
    pelo que o primeiro desenho nunca sai sem tema definido.
    ========================================================================= */
 [data-theme='dark'] {

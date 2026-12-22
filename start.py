@@ -75,7 +75,7 @@ def main() -> None:
         cwd=ROOT_DIR,
     )
 
-    # 2. Iniciar Frontend (Vue 3 CLI na porta 8081, conforme vue.config.js)
+    # 2. Iniciar Frontend (Vue 3 com Vite na porta 8081, conforme vite.config.js)
     print("[*] [2/2] A iniciar Frontend (Vue 3 na porta 8081)...")
     npm_cmd = "npm.cmd" if sys.platform == "win32" else "npm"
     frontend_proc = subprocess.Popen(

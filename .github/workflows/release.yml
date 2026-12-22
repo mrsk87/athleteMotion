@@ -25,8 +25,11 @@ jobs:
       - name: Determine SemVer Increment
         id: bump
         shell: bash
+        env:
+          # Passado como variável para o texto do commit nunca ser executado pela shell.
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
-          commit_msg="${{ github.event.head_commit.message }}"
+          commit_msg="$COMMIT_MSG"
           echo "Commit message: $commit_msg"
           
           if echo "$commit_msg" | grep -qE "(#major|BREAKING CHANGE:|^[a-z]+(\([^\)]+\))?!:)"; then

@@ -8,7 +8,7 @@
  *  2. O tema sóbrio não tem brilhos (`--glow-*` transparentes e `text-shadow` desligado).
  *  3. Nenhum CSS de componente escreve cores fixas fora de `@media print`.
  *  4. O gestor de temas aplica `data-theme`, persiste a escolha e recusa temas inválidos.
- *  5. O tema é aplicado antes do primeiro desenho (`public/index.html`).
+ *  5. O tema é aplicado antes do primeiro desenho (`index.html`).
  *  6. A grelha de trabalho tem coluna principal + barra lateral, e os painéis que
  *     estavam soltos (leituras em direto, barra de ações) têm estilo próprio.
  *  7. O gráfico de ângulos lê tokens do tema em vez de cores fixas.
@@ -161,7 +161,7 @@ check('todos os tokens do gráfico têm recurso em todos os temas', ['light', 'd
 
 /* ------------------------------------------------------------------ */
 console.log('\n== 5. O tema entra antes do primeiro desenho ==');
-const indexHtml = read('public/index.html');
+const indexHtml = read('index.html');
 check('o <html> já sai com data-theme', /<html[^>]*data-theme="(dark|light|sober)"/.test(indexHtml));
 check('há script de arranque que aplica o tema guardado', indexHtml.includes("athleteMotion.theme") && indexHtml.includes('document.documentElement.setAttribute'));
 check('o tema guardado é lido antes do bundle', indexHtml.indexOf('athleteMotion.theme') < indexHtml.indexOf('<div id="app">'));

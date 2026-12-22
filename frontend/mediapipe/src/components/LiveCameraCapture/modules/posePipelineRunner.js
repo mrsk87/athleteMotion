@@ -7,7 +7,8 @@
  * - Despachar frames para inferência assíncrona protegida por watchdog timer de 1200ms.
  * - Calcular em tempo real as taxas de FPS da câmara e da IA.
  */
-import { Pose } from '@mediapipe/pose';
+// O pacote não exporta nada como módulo ES: ao carregar, põe `Pose` no objeto global.
+import '@mediapipe/pose';
 import { PoseLoadTuner, inferenceSize } from './poseLoadTuner';
 
 export class PosePipelineRunner {
@@ -102,7 +103,7 @@ export class PosePipelineRunner {
   initPose() {
     if (this.poseInstance) return;
 
-    const rawPose = new Pose({
+    const rawPose = new globalThis.Pose({
       locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/pose/${file}`,
     });
 

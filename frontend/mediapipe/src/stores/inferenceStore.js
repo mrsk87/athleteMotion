@@ -4,8 +4,8 @@
 import { defineStore } from 'pinia';
 import axios from 'axios';
 
-const API_BASE = process.env.VUE_APP_API_URL || 'http://localhost:8000';
-const WS_BASE = process.env.VUE_APP_WS_URL || 'ws://localhost:8000';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const WS_BASE = import.meta.env.VITE_WS_URL || 'ws://localhost:8000';
 
 export const useInferenceStore = defineStore('inference', {
   state: () => ({
