@@ -53,6 +53,11 @@ export class DebugLogger {
     if (this.onNewLog) this.onNewLog(this.logs);
   }
 
+  clearLogs() {
+    this.logs = [];
+    this.onNewLog(this.logs);
+  }
+
   copyLogsToClipboard() {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       const fullText = this.logs.map((l) => l.message).join('\n');

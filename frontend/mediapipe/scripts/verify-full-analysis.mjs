@@ -16,6 +16,7 @@
  *  8. O GIF animado leva os TRAÇOS DO CORPO (MediaPipe): compõe-se um contexto 2D falso, corre-se
  *     a função real de composição e exigem-se esqueleto, cores de conformidade e valores angulares.
  */
+import { readCameraComponent } from './read-camera-component.mjs';
 import { AthleteProfile, CLEAT_SETBACK_BY_SHOE_SIZE } from '../src/components/LiveCameraCapture/modules/athleteProfile.js';
 import { CrankPhaseTracker, angularDistance } from '../src/components/LiveCameraCapture/modules/crankPhaseTracker.js';
 import { FullVideoScanRunner } from '../src/components/LiveCameraCapture/modules/fullVideoScanRunner.js';
@@ -671,14 +672,15 @@ check('a camada partilhada desenha os mesmos traços do overlay ao vivo',
   `${count(recLive.calls, 'stroke')} vs ${count(recGood.calls, 'stroke')} traços`);
 
 // --- 7d.2 A ligação no componente ------------------------------------------------
-const gifJs = read('src/components/LiveCameraCapture/LiveCameraCapture.js');
+const gifJs = readCameraComponent();
 check('o fotograma do GIF é COMPOSTO por nós (vídeo + traçado), não copiado do ecrã',
   /captureAnnotatedGifFrame/.test(gifJs) &&
     /composeAnnotatedGifFrame\(ctx, video, \{[\s\S]{0,220}?landmarks: frame\.landmarks \|\| this\.lastSmoothedLandmarks/.test(gifJs) &&
     /angles: frame\.angles \|\| this\.liveAngles/.test(gifJs));
 check('o esqueleto ao vivo e o do GIF vêm da MESMA camada (não podem divergir)',
   /drawAnnotatedOverlay\(ctx, w, h, \{[\s\S]{0,240}?landmarks: this\.lastSmoothedLandmarks/.test(gifJs) &&
-    /import \{ composeAnnotatedGifFrame, drawAnnotatedOverlay \} from '\.\/modules\/annotatedGifFrame'/.test(gifJs));
+    /import \{ composeAnnotatedGifFrame \} from '\.\.\/modules\/annotatedGifFrame'/.test(gifJs) &&
+    /import \{ drawAnnotatedOverlay \} from '\.\.\/modules\/annotatedGifFrame'/.test(gifJs));
 check('o traçado é desenhado com os pontos E os ângulos DAQUELE fotograma (não os ao vivo)',
   /collectGifFrame\(time, \{\s*landmarks: results\.poseLandmarks,\s*angles: observation\.angles,/.test(gifJs));
 check('o fotograma é desenhado fora do ecrã (não mexe no que o utilizador vê)',
@@ -779,10 +781,10 @@ check('o gráfico com uma amostra executa os mesmos comandos de renderização q
   count(recOneSampleChart.calls, 'stroke') === count(recChart.calls, 'stroke') && count(recOneSampleChart.calls, 'moveTo') === count(recChart.calls, 'moveTo'),
   `com uma amostra: ${count(recOneSampleChart.calls, 'stroke')} traços / ${count(recOneSampleChart.calls, 'moveTo')} moveTo | com muitas: ${count(recChart.calls, 'stroke')} traços / ${count(recChart.calls, 'moveTo')} moveTo`);
 check('o texto de espera vem do i18n e NÃO está preso no módulo do gráfico (não há frase presa)',
-  /emptyLabel: this\.t\('anglesTimelineEmpty'\)/.test(read('src/components/LiveCameraCapture/LiveCameraCapture.js')) &&
+  /emptyLabel: this\.t\('anglesTimelineEmpty'\)/.test(readCameraComponent()) &&
     /options\.emptyLabel \|\|/.test(read('src/components/LiveCameraCapture/modules/anglesTimelineChart.js')));
 check('o gráfico vazio tem também a mensagem no DOM (não fica preso só no canvas)',
-  /chartHasSamples/.test(read('src/components/LiveCameraCapture/LiveCameraCapture.js')) &&
+  /chartHasSamples/.test(readCameraComponent()) &&
     /chart-empty-hint/.test(read('src/components/LiveCameraCapture/LiveCameraCapture.html')) && !
     /chartHasSamples/.test(read('src/components/LiveCameraCapture/modules/anglesTimelineChart.js')));
 
@@ -1035,7 +1037,7 @@ check('sem horas pedidas (showHours: false) a órbita continua a ser desenhada',
   })());
 
 // --- 7e.5 A ligação no componente -------------------------------------------------------
-const orbitJs = read('src/components/LiveCameraCapture/LiveCameraCapture.js');
+const orbitJs = readCameraComponent();
 const scanBody = methodBody(orbitJs, 'async startFullVideoAnalysis() {');
 check('a curva dos ângulos passa a sair da análise integral (não só da reprodução)',
   scanBody.includes('this.publishScanSamples(scanner.observations, {') &&
@@ -1115,7 +1117,7 @@ check('o resumo do pé é construído com os números medidos (voltas, sentido, 
 // 7c. O passo 1 pede peso/sapato/cintura e o passo 2 NÃO volta a perguntar
 // ---------------------------------------------------------------------------
 console.log('\n== 7c. O perfil do passo 1 chega ao passo 2 (sem perguntar duas vezes) ==');
-const captureJs = read('src/components/LiveCameraCapture/LiveCameraCapture.js');
+const captureJs = readCameraComponent();
 const captureHtml = read('src/components/LiveCameraCapture/LiveCameraCapture.html');
 check('o passo 2 lê o perfil que veio do passo 1',
   captureJs.includes('this.sessionData?.athleteProfile') &&

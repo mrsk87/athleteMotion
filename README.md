@@ -60,7 +60,7 @@ pytest tests/
 src/api/             REST and WebSocket routes
 src/domain/          biomechanics rules and pose engines
 src/infrastructure/  database and hardware detection
-src/services/        report generation
+src/services/        session use cases and report generation
 frontend/mediapipe/  Vue application
 tests/               unit and integration tests
 ```

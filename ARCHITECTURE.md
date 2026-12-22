@@ -141,6 +141,9 @@ erDiagram
 - Fluxo de trabalho linear em 3 etapas modulares:
   1. [`AthleteOnboarding.vue`](frontend/mediapipe/src/components/AthleteOnboarding/AthleteOnboarding.vue): Recolha primária de dados corporais e mecânicos com estimativa teórica em tempo real.
   2. [`LiveCameraCapture.vue`](frontend/mediapipe/src/components/LiveCameraCapture/LiveCameraCapture.vue): Captura por câmara (PC webcam ou câmara traseira de smartphone via `MediaDevices`), MediaPipe Pose em tempo real, visualização em Canvas HTML5, HUD de ângulos, alertas sonoros e paragem limpa de hardware em `beforeUnmount()`.
+     - `state.js` tem os valores iniciais e `managers.js` cria os gestores de câmara, vídeo e inferência.
+     - `features/` tem uma funcionalidade por ficheiro (câmara, postura, fotografias, intervalo A-B, relatórios...), cada uma com os seus `computed` e `methods`.
+     - `modules/` tem cálculo e desenho sem dependência do Vue.
   3. [`FitReportView.vue`](frontend/mediapipe/src/components/FitReportView/FitReportView.vue): Relatório final consolidado, checklist de intervenções físicas na bicicleta e suporte a impressão/PDF.
 
 ---

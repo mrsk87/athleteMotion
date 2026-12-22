@@ -18,6 +18,7 @@
  *  5. Amostras inválidas/falhadas são contadas e não destroem a leitura.
  *  6. O desenho só acontece DEPOIS da convergência (ligação na interface, verificada no código).
  */
+import { readCameraComponent } from './read-camera-component.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -184,7 +185,7 @@ check('sem tolerância definida usam-se os valores por omissão', CONVERGENCE_DE
 
 /* ------------------------------------------------------------------ */
 console.log('\n== 7. Ligação na interface: desenhar SÓ depois da convergência ==');
-const component = read('src/components/LiveCameraCapture/LiveCameraCapture.js');
+const component = readCameraComponent();
 const template = read('src/components/LiveCameraCapture/LiveCameraCapture.html');
 const css = read('src/components/LiveCameraCapture/styles/video-analysis.css');
 

@@ -11,6 +11,7 @@
  *  3. A fusão: âncora suave (nunca substituição cega), rejeição de saltos, histerese de
  *     confirmação, atribuição um-a-um e recuo para o modelo quando não há marcador.
  */
+import { readCameraComponent } from './read-camera-component.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -221,13 +222,13 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 
-const component = read('src/components/LiveCameraCapture/LiveCameraCapture.js');
+const component = readCameraComponent();
 const template = read('src/components/LiveCameraCapture/LiveCameraCapture.html');
 const i18n = read('src/i18n.js');
 const biomech = read('src/components/LiveCameraCapture/modules/biomechanicsComputer.js');
 const overlay = read('src/components/LiveCameraCapture/modules/canvasOverlayRenderer.js');
 
-check('o componente importa o detetor', component.includes("from '../../services/chroma/chromaMarkerTracker'"));
+check('o componente importa o detetor', /import \{ ChromaMarkerTracker \} from '[./]+\/services\/chroma\/chromaMarkerTracker'/.test(component));
 check('o componente importa a fusão', component.includes("from './modules/chromaFusion'"));
 check('o detetor é instanciado fora da reatividade', component.includes('markRaw(new ChromaMarkerTracker())') && component.includes('createChromaState()'));
 // A deteção tem de correr DENTRO de `onPoseResults` e ANTES do cálculo dos ângulos — senão os

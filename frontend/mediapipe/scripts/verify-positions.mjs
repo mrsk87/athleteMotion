@@ -18,6 +18,7 @@
  *  6. TODOS os dados fornecidos aparecem no resumo técnico — com o que alteraram, ou com o motivo
  *     por que não contam e o que falta.
  */
+import { readCameraComponent } from './read-camera-component.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -393,7 +394,7 @@ check('o texto lista as quatro posições medidas', /TDC \(12h\)/.test(text) && 
 /* ------------------------------------------------------------------ */
 console.log('\n== 9. Ligação na interface ==');
 const template = read('src/components/LiveCameraCapture/LiveCameraCapture.html');
-const component = read('src/components/LiveCameraCapture/LiveCameraCapture.js');
+const component = readCameraComponent();
 const css = read('src/components/LiveCameraCapture/styles/video-analysis.css');
 check('a interface mostra a tabela de dados que contam', template.includes('technicalSummaryRows') && template.includes('Resumo Técnico de Ajuste'));
 check('a interface mostra a otimização por posição do pé', template.includes('positionOptimizationRows') && template.includes('Otimização por Posição do Pé'));

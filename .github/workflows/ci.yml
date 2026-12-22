@@ -58,6 +58,10 @@ jobs:
         working-directory: frontend/mediapipe
         run: npm ci
 
+      - name: Run Frontend Behaviour Checks
+        working-directory: frontend/mediapipe
+        run: npm run verify
+
       - name: Run Frontend Production Build
         working-directory: frontend/mediapipe
         run: npm run build

@@ -218,7 +218,12 @@ check('a conversão para o perfil antropométrico usa os nomes esperados (camelC
 
 /* ------------------------------------------------------------------ */
 console.log('\n== 7. O componente da bancada usa o diagnóstico novo ==');
-const workbenchSource = read('src/components/workbench/BiomechanicalWorkbench.vue');
+const workbenchDir = path.join(root, 'src/components/workbench');
+const workbenchFiles = [
+  'BiomechanicalWorkbench.vue',
+  ...['components', 'composables'].flatMap((dir) => fs.readdirSync(path.join(workbenchDir, dir)).map((name) => `${dir}/${name}`)),
+];
+const workbenchSource = workbenchFiles.map((name) => fs.readFileSync(path.join(workbenchDir, name), 'utf8')).join('\n');
 check('importa o construtor das recomendações', /buildWorkbenchRecommendations/.test(workbenchSource));
 check('carrega o perfil do passo 1', /loadWorkbenchAthleteForm/.test(workbenchSource));
 check('já não tem o diagnóstico fixo de três cartões', !/saddleDiagnosis|cockpitDiagnosis/.test(workbenchSource));
@@ -230,14 +235,17 @@ check('prefere as amostras do BDC para a extensão do joelho', /isBdc/.test(work
  * Cada import relativo do componente tem de existir mesmo no disco. Este erro (caminho a menos, com
  * um `../..` a mais) só aparecia no `npm run build`, não nas verificações: fica travado aqui.
  */
-const workbenchDir = path.join(root, 'src/components/workbench');
-const relativeImports = [...workbenchSource.matchAll(/from '(\.\.?\/[^']+)'/g)].map((m) => m[1]);
-const unresolved = relativeImports.filter((spec) => {
-  const base = path.resolve(workbenchDir, spec);
-  return !['', '.js', '.vue', '.mjs'].some((ext) => fs.existsSync(base + ext)) && !fs.existsSync(path.join(base, 'index.js'));
-});
+const importsOf = (name) =>
+  [...fs.readFileSync(path.join(workbenchDir, name), 'utf8').matchAll(/from '(\.\.?\/[^']+)'/g)].map((m) => ({
+    spec: m[1],
+    base: path.resolve(workbenchDir, path.dirname(name), m[1]),
+  }));
+const relativeImports = workbenchFiles.flatMap(importsOf);
+const unresolved = relativeImports
+  .filter(({ base }) => !['', '.js', '.vue', '.mjs', '/index.js'].some((ext) => fs.existsSync(base + ext)))
+  .map(({ spec }) => spec);
 check('todos os imports relativos do componente existem no disco', unresolved.length === 0, unresolved.join(', '));
-check('o componente importa os alvos de postura do módulo de vídeo', relativeImports.some((spec) => /postureMode$/.test(spec)));
+check('o componente importa os alvos de postura do módulo de vídeo', relativeImports.some(({ spec }) => /postureMode$/.test(spec)));
 
 const storeSource = read('src/stores/inferenceStore.js');
 check('a telemetria guarda o tornozelo e a marca de BDC vindos do backend', /ankle: data\.angles\.ankle/.test(storeSource) && /isBdc: Boolean\(data\.is_bdc\)/.test(storeSource));
