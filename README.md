@@ -24,7 +24,7 @@ Cycling posture analysis (bike fit) from a camera, video, or photos. The app det
 
 ## Getting started
 
-Requirements: Python 3.11+, Node.js 20+.
+Requirements: Python 3.11+, Node.js 22+.
 
 ```bash
 git clone https://github.com/mrsk87/athleteMotion.git

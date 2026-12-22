@@ -28,7 +28,7 @@
     "@mediapipe/pose": "^0.5.1675469404",
     "axios": "^1.8.1",
     "core-js": "^3.8.3",
-    "echarts": "^5.6.0",
+    "echarts": "^6.1.0",
     "pinia": "^2.3.1",
     "vue": "^3.2.13",
     "vue-router": "^4.0.3"
